@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mahmoud & Rawan — Wedding Invitation</title>
+    
+    <!-- Google Fonts for Luxury English Calligraphy, Editorial Serif & Sacred Arabic Script -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Amiri+Quran&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Montserrat:wght@200;300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-deep: #0e0d0b;
+            --bg-card: #141310;
+            --bg-card-inner: #181612;
+            --ivory: #f8f6f0;
+            --champagne: #eae0d0;
+            --gold-muted: #cbb279;
+            --gold-subtle: rgba(203, 178, 121, 0.4);
+            --gold-border: rgba(203, 178, 121, 0.22);
+            --text-dim: #9e978c;
+            --font-script: 'Pinyon Script', 'Alex Brush', cursive;
+            --font-serif: 'Cormorant Garamond', Georgia, serif;
+            --font-sans: 'Montserrat', sans-serif;
+            --font-arabic: 'Amiri Quran', 'Scheherazade New', serif;
+            --ease-cinematic: cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100%;
+            background-color: var(--bg-deep);
+            color: var(--ivory);
+            font-family: var(--font-serif);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        body.locked {
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* Subtle Luxury Background Glow */
+        .ambient-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 0;
+            background: 
+                radial-gradient(circle at 50% 18%, rgba(203, 178, 121, 0.04) 0%, transparent 60%),
+                radial-gradient(circle at 50% 80%, rgba(203, 178, 121, 0.03) 0%, transparent 70%);
+        }
+
+        /* Calligraphy Master Styling */
+        .calligraphy-title {
+            font-family: var(--font-script);
+            color: #ffffff;
+            font-weight: 400;
+            text-align: center;
+            line-height: 1.15;
+            letter-spacing: 0.02em;
+            text-shadow: 0 2px 14px rgba(0,0,0,0.6);
+            display: inline-block;
+            position: relative;
+        }
+
+        /* 1. STACKED NAMES (FOR INVITATION CARD ONLY) */
+        .names-stacked {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            line-height: 0.95;
+            font-size: clamp(2.4rem, 7.2vw, 3.6rem);
+            margin: 6px 0;
+        }
+
+        .names-stacked .ampersand-stacked {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 0.55em;
+            color: var(--gold-muted);
+            line-height: 1.1;
+            margin: 4px 0;
+            opacity: 0.9;
+        }
+
+        /* 2. SIDE-BY-SIDE INLINE NAMES (FOR MAIN INVITATION PAGES) */
+        .names-inline {
+            display: inline-flex !important;
+            flex-direction: row !important;
+            align-items: baseline !important;
+            justify-content: center !important;
+            white-space: nowrap !important;
+            flex-wrap: nowrap !important;
+            gap: 0.3em;
+        }
+
+        .names-inline .ampersand {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 0.72em;
+            color: var(--gold-muted);
+            opacity: 0.9;
+            margin: 0 0.08em;
+        }
+
+        .calligraphy-hero {
+            font-size: clamp(2.4rem, 7.6vw, 5.8rem);
+        }
+
+        .calligraphy-section {
+            font-size: clamp(2.6rem, 7.5vw, 4.8rem);
+        }
+
+        .calligraphy-sub {
+            font-size: clamp(2rem, 5.5vw, 3.6rem);
+        }
+
+        /* Gold Star Ornaments */
+        .sparkle-cluster {
+            position: absolute;
+            pointer-events: none;
+            color: var(--gold-muted);
+            opacity: 0.85;
+        }
+
+        /* Minimal Music Controller */
+        .audio-controller {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            z-index: 999;
+            background: rgba(20, 19, 16, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--gold-border);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--gold-muted);
+            transition: all 0.4s var(--ease-cinematic);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+        }
+
+        .audio-controller:hover {
+            border-color: var(--gold-muted);
+            transform: scale(1.05);
+        }
+
+        .audio-controller.playing .eq-bar:nth-child(1) { animation: eqPulse 1.2s infinite ease-in-out; }
+        .audio-controller.playing .eq-bar:nth-child(2) { animation: eqPulse 0.9s infinite ease-in-out 0.2s; }
+        .audio-controller.playing .eq-bar:nth-child(3) { animation: eqPulse 1.4s infinite ease-in-out 0.4s; }
+
+        .eq-visualizer {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            height: 14px;
+        }
+
+        .eq-bar {
+            width: 2px;
+            height: 4px;
+            background: var(--gold-muted);
+            border-radius: 1px;
+        }
+
+        @keyframes eqPulse {
+            0%, 100% { height: 4px; }
+            50% { height: 14px; }
+        }
+
+        /* ====================================================
+           1. FIRST SCREEN: SWIPE-TO-OPEN LUXURY INVITATION CARD
+        ==================================================== */
+        #invitation-curtain {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-deep);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 1200px;
+            padding: 20px;
+            touch-action: none;
+            user-select: none;
+            transition: opacity 0.8s var(--ease-cinematic), visibility 0.8s;
+        }
+
+        #invitation-curtain.opened {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .card-stage {
+            position: relative;
+            width: 100%;
+            max-width: 390px;
+            height: 86vh;
+            max-height: 640px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .interactive-card {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(145deg, #191814, #12110e);
+            border: 1px solid var(--gold-border);
+            border-radius: 16px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.85), inset 0 0 0 1px rgba(255,255,255,0.03);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 34px 20px;
+            text-align: center;
+            cursor: grab;
+            transform-origin: center bottom;
+            will-change: transform, opacity, box-shadow;
+            transition: transform 0.1s linear, box-shadow 0.1s linear;
+        }
+
+        .interactive-card:active {
+            cursor: grabbing;
+        }
+
+        .card-inner-border {
+            position: absolute;
+            inset: 12px;
+            border: 1px solid rgba(203, 178, 121, 0.14);
+            border-radius: 10px;
+            pointer-events: none;
+        }
+
+        .card-inner-border::before,
+        .card-inner-border::after {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-color: var(--gold-muted);
+            opacity: 0.6;
+        }
+
+        .card-inner-border::before { top: 3px; left: 3px; border-top: 1px solid; border-left: 1px solid; }
+        .card-inner-border::after { bottom: 3px; right: 3px; border-bottom: 1px solid; border-right: 1px solid; }
+
+        .card-badge {
+            font-family: var(--font-sans);
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: var(--gold-muted);
+            margin-top: 4px;
+        }
+
+        .card-monogram {
+            width: 44px;
+            height: 44px;
+            border: 1px solid var(--gold-border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 6px;
+            color: var(--gold-muted);
+        }
+
+        .card-center-block {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            gap: 8px;
+        }
+
+        .swipe-indicator-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: var(--gold-muted);
+            margin-bottom: 4px;
+        }
+
+        .swipe-label {
+            font-family: var(--font-sans);
+            font-size: 0.68rem;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: var(--champagne);
+            opacity: 0.75;
+        }
+
+        .swipe-chevrons {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: bounceUp 2s infinite ease-in-out;
+        }
+
+        .swipe-chevrons svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--gold-muted);
+            opacity: 0.7;
+        }
+
+        @keyframes bounceUp {
+            0%, 100% { transform: translateY(0); opacity: 0.4; }
+            50% { transform: translateY(-7px); opacity: 1; }
+        }
+
+        /* ====================================================
+           MAIN CONTENT FLOW
+        ==================================================== */
+        #main-invitation {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 70px 24px 100px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 1.2s var(--ease-cinematic) 0.3s;
+        }
+
+        #main-invitation.revealed {
+            opacity: 1;
+        }
+
+        section {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 55px 0;
+            position: relative;
+        }
+
+        .ornament-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            width: 100%;
+            max-width: 280px;
+            margin: 16px 0;
+            opacity: 0.6;
+        }
+
+        .ornament-divider .line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-muted), transparent);
+        }
+
+        .ornament-divider .star {
+            color: var(--gold-muted);
+            font-size: 10px;
+        }
+
+        /* ====================================================
+           2. QURAN VERSE SECTION (THE ONLY ARABIC TEXT)
+        ==================================================== */
+        .quran-section {
+            padding-top: 30px;
+            padding-bottom: 60px;
+        }
+
+        .quran-frame {
+            position: relative;
+            width: 100%;
+            max-width: 620px;
+            padding: 36px 24px;
+            border-radius: 12px;
+            background: radial-gradient(circle at 50% 50%, rgba(203, 178, 121, 0.05) 0%, transparent 80%);
+            border: 1px solid rgba(203, 178, 121, 0.12);
+        }
+
+        .bismillah-text {
+            font-family: var(--font-arabic);
+            direction: rtl;
+            font-size: clamp(1.4rem, 4vw, 1.8rem);
+            color: var(--gold-muted);
+            margin-bottom: 20px;
+            letter-spacing: 0;
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+
+        .quran-verse {
+            font-family: var(--font-arabic);
+            direction: rtl;
+            font-size: clamp(1.25rem, 3.8vw, 1.65rem);
+            line-height: 2.3;
+            color: var(--ivory);
+            text-align: center;
+            font-weight: 400;
+            letter-spacing: 0;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            word-spacing: 2px;
+        }
+
+        /* ====================================================
+           3. HERO SECTION
+        ==================================================== */
+        .hero-section {
+            padding: 40px 0 60px;
+        }
+
+        .hero-subtitle {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: clamp(1.05rem, 3vw, 1.35rem);
+            color: var(--champagne);
+            letter-spacing: 0.05em;
+            margin-top: 14px;
+            opacity: 0.9;
+        }
+
+        /* ====================================================
+           4. WELCOME & 5. OUR STORY SECTIONS
+        ==================================================== */
+        .editorial-text {
+            font-family: var(--font-serif);
+            font-size: clamp(1.05rem, 2.8vw, 1.25rem);
+            line-height: 1.85;
+            color: var(--champagne);
+            max-width: 580px;
+            font-weight: 300;
+            letter-spacing: 0.02em;
+        }
+
+        .editorial-text-secondary {
+            font-family: var(--font-serif);
+            font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+            line-height: 1.8;
+            color: var(--text-dim);
+            max-width: 540px;
+            margin-top: 14px;
+            font-style: italic;
+        }
+
+        /* ====================================================
+           6. COUNTDOWN SECTION (Reference 1 Typography Inspired)
+        ==================================================== */
+        .countdown-title-wrap {
+            position: relative;
+            margin-bottom: 28px;
+        }
+
+        .countdown-star-top-left {
+            position: absolute;
+            top: -6px;
+            left: -18px;
+        }
+
+        .countdown-star-bottom-right {
+            position: absolute;
+            bottom: -4px;
+            right: -16px;
+        }
+
+        .countdown-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            width: 100%;
+            max-width: 480px;
+            margin-top: 10px;
+        }
+
+        .countdown-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(20, 19, 16, 0.6);
+            border: 1px solid var(--gold-border);
+            padding: 16px 8px;
+            border-radius: 8px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .countdown-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(203, 178, 121, 0.5), transparent);
+        }
+
+        .countdown-number {
+            font-family: var(--font-serif);
+            font-size: clamp(1.8rem, 5.5vw, 2.6rem);
+            font-weight: 300;
+            color: #ffffff;
+            line-height: 1;
+        }
+
+        .countdown-label {
+            font-family: var(--font-sans);
+            font-size: 0.62rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--gold-muted);
+            margin-top: 8px;
+        }
+
+        .countdown-complete-msg {
+            font-family: var(--font-script);
+            font-size: clamp(2.2rem, 6vw, 3.5rem);
+            color: var(--champagne);
+            display: none;
+        }
+
+        /* ====================================================
+           7. WEDDING DETAILS & 8. LOCATION (Reference 2 Inspired)
+        ==================================================== */
+        .location-card-container {
+            width: 100%;
+            max-width: 520px;
+            background: linear-gradient(180deg, rgba(22, 21, 17, 0.8), rgba(15, 14, 12, 0.95));
+            border: 1px solid var(--gold-border);
+            border-radius: 12px;
+            padding: 38px 24px;
+            box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+            position: relative;
+            margin-top: 20px;
+        }
+
+        .venue-name {
+            font-family: var(--font-serif);
+            font-size: clamp(1.5rem, 4.5vw, 2.1rem);
+            color: #ffffff;
+            letter-spacing: 0.06em;
+            font-weight: 400;
+        }
+
+        .venue-city {
+            font-family: var(--font-sans);
+            font-size: 0.78rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--gold-muted);
+            margin-top: 6px;
+        }
+
+        .venue-date {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 1.15rem;
+            color: var(--champagne);
+            margin-top: 14px;
+            opacity: 0.9;
+        }
+
+        .gold-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 26px;
+            padding: 13px 32px;
+            background: transparent;
+            border: 1px solid var(--gold-muted);
+            color: var(--ivory);
+            font-family: var(--font-sans);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.24em;
+            text-decoration: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.35s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .gold-btn:hover {
+            background: var(--gold-muted);
+            color: #0e0d0b;
+            box-shadow: 0 6px 20px rgba(203, 178, 121, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .gold-btn svg {
+            width: 14px;
+            height: 14px;
+            fill: currentColor;
+        }
+
+        /* ====================================================
+           9. FINAL SECTION
+        ==================================================== */
+        .closing-names {
+            font-family: var(--font-script);
+            font-size: clamp(2.2rem, 6.8vw, 4.2rem);
+            color: #ffffff;
+            margin: 12px 0;
+        }
+
+        .closing-sub {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            color: var(--champagne);
+            font-style: italic;
+        }
+
+        .see-you-tag {
+            font-family: var(--font-sans);
+            font-size: 0.7rem;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--gold-muted);
+            margin-top: 26px;
+        }
+
+        /* Reveal on scroll animations */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.9s var(--ease-cinematic), transform 0.9s var(--ease-cinematic);
+        }
+
+        .scroll-reveal.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 480px) {
+            .interactive-card {
+                padding: 28px 14px;
+            }
+            .countdown-grid {
+                gap: 8px;
+            }
+            .countdown-item {
+                padding: 12px 4px;
+            }
+            .countdown-number {
+                font-size: 1.5rem;
+            }
+            .countdown-label {
+                font-size: 0.55rem;
+            }
+            .quran-frame {
+                padding: 24px 16px;
+            }
+        }
+    </style>
+</head>
+<body class="locked">
+
+    <div class="ambient-glow"></div>
+
+    <!-- AUDIO ELEMENT (Uses uploaded background audio file or fallback harmonic generator) -->
+    <audio id="wedding-audio" loop preload="auto">
+        <source src="music.mp3" type="audio/mp3">
+    </audio>
+
+    <!-- FLOATING MUSIC CONTROLLER -->
+    <button class="audio-controller" id="musicToggle" aria-label="Toggle Background Music">
+        <div class="eq-visualizer">
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+        </div>
+    </button>
+
+    <!-- ====================================================
+       FIRST SCREEN: INTERACTIVE SWIPE-TO-OPEN CARD
+       (Names are listed ONE BELOW THE OTHER here)
+    ==================================================== -->
+    <div id="invitation-curtain">
+        <div class="card-stage">
+            <div class="interactive-card" id="invitationCard">
+                <div class="card-inner-border"></div>
+
+                <!-- Top Monogram & Label -->
+                <div>
+                    <div class="card-monogram">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M8 12h8M12 8v8"/>
+                        </svg>
+                    </div>
+                    <div class="card-badge">Private Invitation</div>
+                </div>
+
+                <!-- Middle Names: Listed ONE BELOW THE OTHER -->
+                <div class="card-center-block">
+                    <span class="calligraphy-title calligraphy-sub" style="color: var(--champagne); font-size: clamp(1.8rem, 4.8vw, 2.6rem);">Your Invitation</span>
+                    
+                    <div class="ornament-divider" style="margin: 10px 0;">
+                        <span class="line"></span>
+                        <span class="star">✦</span>
+                        <span class="line"></span>
+                    </div>
+
+                    <div class="calligraphy-title names-stacked">
+                        <span>Mahmoud</span>
+                        <span class="ampersand-stacked">&amp;</span>
+                        <span>Rawan</span>
+                    </div>
+                </div>
+
+                <!-- Bottom Swipe CTA -->
+                <div class="swipe-indicator-group">
+                    <div class="swipe-chevrons">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="18 15 12 9 6 15"></polyline>
+                        </svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="margin-top:-10px;">
+                            <polyline points="18 15 12 9 6 15"></polyline>
+                        </svg>
+                    </div>
+                    <span class="swipe-label">Swipe to Open</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====================================================
+       MAIN INVITATION CONTENT
+       (Names are listed NEXT TO EACH OTHER on all pages below)
+    ==================================================== -->
+    <main id="main-invitation">
+
+        <!-- 1. QURAN VERSE SECTION (ONLY ARABIC ON PAGE) -->
+        <section class="quran-section scroll-reveal">
+            <div class="quran-frame">
+                <div class="bismillah-text">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+                <div class="quran-verse">
+                    "وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنْفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَلِكَ لَآيَاتٍ لِقَوْمٍ يَتَفَكَّرُونَ"
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. MAIN HERO SECTION (Side-by-Side Names) -->
+        <section class="hero-section scroll-reveal">
+            <div style="position: relative; display: inline-block;">
+                <h1 class="calligraphy-title calligraphy-hero names-inline">
+                    <span>Mahmoud</span>
+                    <span class="ampersand">&amp;</span>
+                    <span>Rawan</span>
+                </h1>
+            </div>
+            <p class="hero-subtitle">Together begins our forever.</p>
+            
+            <div class="ornament-divider" style="margin-top: 26px;">
+                <span class="line"></span>
+                <span class="star">✦</span>
+                <span class="line"></span>
+            </div>
+        </section>
+
+        <!-- 3. WELCOME SECTION -->
+        <section class="scroll-reveal">
+            <h2 class="calligraphy-title calligraphy-section">Welcome</h2>
+            <div class="ornament-divider">
+                <span class="line"></span>
+                <span class="star">✧</span>
+                <span class="line"></span>
+            </div>
+            <p class="editorial-text">
+                We are delighted to invite you to celebrate one of the most beautiful moments of our lives with us.
+            </p>
+            <p class="editorial-text-secondary">
+                Your presence will make our special day even more meaningful.
+            </p>
+        </section>
+
+        <!-- 4. OUR STORY SECTION -->
+        <section class="scroll-reveal">
+            <h2 class="calligraphy-title calligraphy-section">Our Story</h2>
+            <div class="ornament-divider">
+                <span class="line"></span>
+                <span class="star">✧</span>
+                <span class="line"></span>
+            </div>
+            <p class="editorial-text">
+                Two hearts, one beautiful journey, and a new chapter waiting to begin.
+            </p>
+            <p class="editorial-text-secondary">
+                With love in our hearts and happiness all around us, we are excited to celebrate the beginning of our forever with the people we love.
+            </p>
+        </section>
+
+        <!-- 5. COUNTDOWN SECTION (Reference 1 Typography Inspired) -->
+        <section class="scroll-reveal" id="countdown-section">
+            <div class="countdown-title-wrap">
+                <svg class="sparkle-cluster countdown-star-top-left" width="16" height="16" viewBox="0 0 24 24">
+                    <path fill="currentColor" d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"/>
+                </svg>
+
+                <h2 class="calligraphy-title calligraphy-section">Counting Down to Our Day</h2>
+
+                <svg class="sparkle-cluster countdown-star-bottom-right" width="14" height="14" viewBox="0 0 24 24">
+                    <path fill="currentColor" d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"/>
+                </svg>
+            </div>
+
+            <div class="countdown-grid" id="countdownGrid">
+                <div class="countdown-item">
+                    <span class="countdown-number" id="c-days">00</span>
+                    <span class="countdown-label">Days</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="c-hours">00</span>
+                    <span class="countdown-label">Hours</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="c-mins">00</span>
+                    <span class="countdown-label">Minutes</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="c-secs">00</span>
+                    <span class="countdown-label">Seconds</span>
+                </div>
+            </div>
+            
+            <div class="countdown-complete-msg" id="countdownCompleted">
+                Today is our day.
+            </div>
+        </section>
+
+        <!-- 6. WEDDING DETAILS SECTION -->
+        <section class="scroll-reveal">
+            <h2 class="calligraphy-title calligraphy-sub">Our Special Day</h2>
+            <div class="ornament-divider">
+                <span class="line"></span>
+                <span class="star">✦</span>
+                <span class="line"></span>
+            </div>
+            
+            <p class="venue-date" style="font-size: 1.35rem; color: #ffffff;">Saturday, August 22, 2026</p>
+            <p class="editorial-text-secondary" style="font-style: normal; margin-top: 6px; letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.85rem; color: var(--gold-muted);">
+                Villa Larose • Kafr El Sheikh, Egypt
+            </p>
+        </section>
+
+        <!-- 7. LOCATION SECTION (Reference 2 Typography Inspired) -->
+        <section class="scroll-reveal">
+            <div style="position: relative; display: inline-block;">
+                <svg class="sparkle-cluster" style="top: -6px; left: -20px;" width="14" height="14" viewBox="0 0 24 24">
+                    <path fill="currentColor" d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"/>
+                </svg>
+                <h2 class="calligraphy-title calligraphy-section">Getting There</h2>
+            </div>
+
+            <div class="location-card-container">
+                <div class="venue-name" id="displayVenue">Villa Larose</div>
+                <div class="venue-city" id="displayLocation">Kafr El Sheikh, Egypt</div>
+                <div class="venue-date" id="displayDate">Saturday, August 22, 2026</div>
+
+                <div>
+                    <a id="mapsButton" class="gold-btn" href="#" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                        </svg>
+                        <span>Open Location</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. INVITATION MESSAGE SECTION (Side-by-Side Names) -->
+        <section class="scroll-reveal">
+            <h2 class="calligraphy-title calligraphy-section">Your Invitation</h2>
+            <div class="ornament-divider">
+                <span class="line"></span>
+                <span class="star">✧</span>
+                <span class="line"></span>
+            </div>
+            <p class="editorial-text">
+                With great joy, we invite you to share this beautiful evening with us.
+            </p>
+            <p class="editorial-text-secondary">
+                Come celebrate love, laughter, and the beginning of a beautiful new chapter.
+            </p>
+            <div class="calligraphy-title calligraphy-sub names-inline" style="margin-top: 24px; color: var(--gold-muted);">
+                <span>Mahmoud</span>
+                <span class="ampersand">&amp;</span>
+                <span>Rawan</span>
+            </div>
+        </section>
+
+        <!-- 9. FINAL SECTION (Side-by-Side Names) -->
+        <section class="scroll-reveal" style="padding-bottom: 30px;">
+            <div class="ornament-divider" style="margin-bottom: 24px;">
+                <span class="line"></span>
+                <span class="star">✦</span>
+                <span class="line"></span>
+            </div>
+            <h2 class="calligraphy-title calligraphy-hero" style="font-size: clamp(2.4rem, 7vw, 4.6rem);">Forever Begins Here</h2>
+            <div class="closing-names names-inline">
+                <span>Mahmoud</span>
+                <span class="ampersand">&amp;</span>
+                <span>Rawan</span>
+            </div>
+            <p class="closing-sub">We cannot wait to celebrate with you.</p>
+            <div class="see-you-tag">See you there.</div>
+        </section>
+
+    </main>
+
+    <!-- ====================================================
+       SCRIPTS: DATA, PHYSICS SWIPE, MUSIC & COUNTDOWN
+    ==================================================== -->
+    <script>
+        /* ================= EDITABLE DATA ================= */
+        const WEDDING_DATA = {
+            groom: "Mahmoud",
+            bride: "Rawan",
+            date: "2026-08-22",
+            dateDisplay: "Saturday, August 22, 2026",
+            venue: "Villa Larose",
+            location: "Kafr El Sheikh, Egypt"
+        };
+
+        const GOOGLE_MAPS_URL = "YOUR_GOOGLE_MAPS_URL_HERE";
+
+        // Bind data to location UI
+        document.getElementById('displayVenue').textContent = WEDDING_DATA.venue;
+        document.getElementById('displayLocation').textContent = WEDDING_DATA.location;
+        document.getElementById('displayDate').textContent = WEDDING_DATA.dateDisplay;
+        
+        const mapsBtn = document.getElementById('mapsButton');
+        mapsBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            if (GOOGLE_MAPS_URL && GOOGLE_MAPS_URL !== "YOUR_GOOGLE_MAPS_URL_HERE") {
+                window.open(GOOGLE_MAPS_URL, '_blank');
+            } else {
+                const query = encodeURIComponent(`${WEDDING_DATA.venue}, ${WEDDING_DATA.location}`);
+                window.open(`https://www.google.com/maps/search/?api=1&query=${query}`, '_blank');
+            }
+        });
+
+        /* ================= MUSIC HANDLING & HARMONIC FALLBACK ================= */
+        const audio = document.getElementById('wedding-audio');
+        const musicToggle = document.getElementById('musicToggle');
+        let isAudioPlaying = false;
+        let audioContext = null;
+        let synthInterval = null;
+
+        function createAmbientChordsFallback() {
+            if (audioContext) return;
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                audioContext = new AudioCtx();
+                
+                const chords = [
+                    [220.00, 277.18, 329.63, 440.00],
+                    [164.81, 246.94, 329.63, 392.00],
+                    [174.61, 220.00, 261.63, 349.23],
+                    [196.00, 246.94, 293.66, 392.00]
+                ];
+                let chordIndex = 0;
+
+                function playPluck(freq, delay) {
+                    if (!isAudioPlaying || !audioContext) return;
+                    setTimeout(() => {
+                        try {
+                            const osc = audioContext.createOscillator();
+                            const gain = audioContext.createGain();
+                            osc.type = 'sine';
+                            osc.frequency.setValueAtTime(freq, audioContext.currentTime);
+
+                            gain.gain.setValueAtTime(0.001, audioContext.currentTime);
+                            gain.gain.exponentialRampToValueAtTime(0.04, audioContext.currentTime + 0.1);
+                            gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + 3.8);
+
+                            osc.connect(gain);
+                            gain.connect(audioContext.destination);
+
+                            osc.start();
+                            osc.stop(audioContext.currentTime + 4);
+                        } catch(err){}
+                    }, delay);
+                }
+
+                function playNextChord() {
+                    if (!isAudioPlaying) return;
+                    const chord = chords[chordIndex];
+                    chord.forEach((note, idx) => {
+                        playPluck(note, idx * 300);
+                    });
+                    chordIndex = (chordIndex + 1) % chords.length;
+                }
+
+                playNextChord();
+                synthInterval = setInterval(playNextChord, 4200);
+            } catch(e){}
+        }
+
+        function startMusic() {
+            if (isAudioPlaying) return;
+            isAudioPlaying = true;
+            musicToggle.classList.add('playing');
+
+            const playPromise = audio.play();
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    // Audio playing successfully
+                }).catch(() => {
+                    createAmbientChordsFallback();
+                });
+            }
+        }
+
+        function toggleMusic() {
+            if (isAudioPlaying) {
+                audio.pause();
+                if (audioContext && audioContext.state === 'running') {
+                    audioContext.suspend();
+                }
+                isAudioPlaying = false;
+                musicToggle.classList.remove('playing');
+            } else {
+                if (audioContext && audioContext.state === 'suspended') {
+                    audioContext.resume();
+                }
+                startMusic();
+            }
+        }
+
+        musicToggle.addEventListener('click', toggleMusic);
+
+        window.addEventListener('DOMContentLoaded', () => {
+            startMusic();
+        });
+        ['touchstart', 'mousedown', 'pointerdown'].forEach(evt => {
+            window.addEventListener(evt, () => {
+                startMusic();
+            }, { once: true });
+        });
+
+        /* ================= 3D PHYSICS SWIPE TO OPEN ================= */
+        const curtain = document.getElementById('invitation-curtain');
+        const card = document.getElementById('invitationCard');
+        const mainInvitation = document.getElementById('main-invitation');
+        
+        let startY = 0;
+        let currentY = 0;
+        let isDragging = false;
+        let isOpened = false;
+
+        function onDragStart(y) {
+            if (isOpened) return;
+            isDragging = true;
+            startY = y;
+            card.style.transition = 'none';
+            startMusic();
+        }
+
+        function onDragMove(y) {
+            if (!isDragging || isOpened) return;
+            currentY = y;
+            const deltaY = currentY - startY;
+
+            if (deltaY < 0) {
+                const distance = Math.abs(deltaY);
+                const rotateX = Math.min(distance * 0.08, 22);
+                const rotateZ = (deltaY * 0.02);
+                const opacity = Math.max(1 - (distance / 550), 0.2);
+                const scale = Math.max(1 - (distance * 0.0006), 0.88);
+
+                card.style.transform = `translateY(${deltaY}px) scale(${scale}) rotateX(${rotateX}deg) rotateZ(${rotateZ}deg)`;
+                card.style.opacity = opacity;
+                card.style.boxShadow = `0 ${25 + distance * 0.15}px ${60 + distance * 0.2}px rgba(0,0,0,${0.85 + distance * 0.0003})`;
+
+                if (distance > 150) {
+                    completeOpening();
+                }
+            }
+        }
+
+        function onDragEnd() {
+            if (!isDragging || isOpened) return;
+            isDragging = false;
+            
+            card.style.transition = 'transform 0.5s var(--ease-cinematic), opacity 0.5s var(--ease-cinematic), box-shadow 0.5s var(--ease-cinematic)';
+            card.style.transform = 'translateY(0) scale(1) rotateX(0deg) rotateZ(0deg)';
+            card.style.opacity = '1';
+            card.style.boxShadow = '0 25px 60px rgba(0,0,0,0.85)';
+        }
+
+        function completeOpening() {
+            if (isOpened) return;
+            isOpened = true;
+            isDragging = false;
+
+            card.style.transition = 'transform 0.85s var(--ease-cinematic), opacity 0.7s ease-out';
+            card.style.transform = 'translateY(-120vh) scale(0.85) rotateX(30deg)';
+            card.style.opacity = '0';
+
+            setTimeout(() => {
+                curtain.classList.add('opened');
+                document.body.classList.remove('locked');
+                mainInvitation.classList.add('revealed');
+                checkScrollReveal();
+            }, 500);
+        }
+
+        card.addEventListener('touchstart', (e) => onDragStart(e.touches[0].clientY), { passive: true });
+        window.addEventListener('touchmove', (e) => onDragMove(e.touches[0].clientY), { passive: true });
+        window.addEventListener('touchend', onDragEnd);
+
+        card.addEventListener('mousedown', (e) => onDragStart(e.clientY));
+        window.addEventListener('mousemove', (e) => onDragMove(e.clientY));
+        window.addEventListener('mouseup', onDragEnd);
+
+        /* ================= COUNTDOWN TIMER (EGYPT LOCAL TIME) ================= */
+        function initCountdown() {
+            const targetDate = new Date('2026-08-22T18:00:00+03:00').getTime();
+
+            const daysEl = document.getElementById('c-days');
+            const hoursEl = document.getElementById('c-hours');
+            const minsEl = document.getElementById('c-mins');
+            const secsEl = document.getElementById('c-secs');
+            const gridEl = document.getElementById('countdownGrid');
+            const doneEl = document.getElementById('countdownCompleted');
+
+            function update() {
+                const now = new Date().getTime();
+                const diff = targetDate - now;
+
+                if (diff <= 0) {
+                    gridEl.style.display = 'none';
+                    doneEl.style.display = 'block';
+                    return;
+                }
+
+                const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+                daysEl.textContent = String(d).padStart(2, '0');
+                hoursEl.textContent = String(h).padStart(2, '0');
+                minsEl.textContent = String(m).padStart(2, '0');
+                secsEl.textContent = String(s).padStart(2, '0');
+            }
+
+            update();
+            setInterval(update, 1000);
+        }
+        initCountdown();
+
+        /* ================= SMOOTH SCROLL REVEAL ================= */
+        const reveals = document.querySelectorAll('.scroll-reveal');
+        function checkScrollReveal() {
+            const windowHeight = window.innerHeight;
+            reveals.forEach(el => {
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 75) {
+                    el.classList.add('in-view');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', checkScrollReveal, { passive: true });
+        window.addEventListener('resize', checkScrollReveal);
+    </script>
+</body>
+</html>
